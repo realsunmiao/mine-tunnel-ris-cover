@@ -1,0 +1,7 @@
+config,freq_ghz,terminal_gain_db,rsrp_at_50m_dbm,rsrp_at_100m_dbm,margin_at_100m_dbm,coverage_good_m,coverage_edge_m
+1.8GHz_antenna_10dBi,1.8,10.0,-53.01,-57.85,47.15,100.0,100.0
+1.8GHz_RIS_1bit_14dB,1.8,14.0,-49.01,-53.85,51.15,100.0,100.0
+1.8GHz_RIS_ideal_18dB,1.8,18.0,-45.01,-49.85,55.15,100.0,100.0
+2.6GHz_antenna_10dBi,2.6,10.0,-61.9,-67.64,37.36,100.0,100.0
+2.6GHz_RIS_1bit_14dB,2.6,14.0,-57.9,-63.64,41.36,100.0,100.0
+2.6GHz_RIS_ideal_18dB,2.6,18.0,-53.9,-59.64,45.36,100.0,100.0
