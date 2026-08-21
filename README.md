@@ -2,7 +2,6 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
-[![CI](https://github.com/realsunmiao/mine-tunnel-ris-cover/actions/workflows/ci.yml/badge.svg)](https://github.com/realsunmiao/mine-tunnel-ris-cover/actions/workflows/ci.yml)
 
 > **解决矿山井下连接巷道（联络巷/斜巷/横贯）无线信号盲区的低成本混合补盲方案**
 > 馈线耦合拾取 + 低损介质传输 + 无源 RIS/定向天线末端辐射，目标 4G/5G 覆盖，架构预留 6G（RIS 为 IMT-2030 关键技术）
