@@ -1,0 +1,14 @@
+{
+  "freq_ghz": 1.8,
+  "lambda_m": 0.1666,
+  "array": "8x8",
+  "element_spacing_lambda": 0.5,
+  "aperture_m": 0.666,
+  "target_theta_deg": 30.0,
+  "target_phi_deg": 0.0,
+  "aperture_gain_ideal_db": 18.06,
+  "aperture_gain_1bit_db": 15.05,
+  "quantization_loss_db": -3.01,
+  "hpbw_deg": 14.8,
+  "mirror_beam_ratio_db": 0.0
+}

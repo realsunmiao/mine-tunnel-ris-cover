@@ -79,11 +79,17 @@ pip install numpy matplotlib pytest
 python 1_Link_Budget/link_budget.py                 # 默认 1.8/2.6GHz，100m 巷道
 python 1_Link_Budget/link_budget.py --freq 1.8 --tunnel-len 80 --coupling-db -25
 
-# 3. 运行测试
+# 3. RIS 阵列 1-bit 量化波束仿真（方向图/量化损失/镜像波束）
+python 2_RIS_Array/ris_array_sim.py --theta 30 --out 2_RIS_Array/results
+
+# 4. 井下实测数据校准（拟合巷道路径损耗指数 n）
+python 3_Field_Test/calibrate_tunnel_model.py --input 3_Field_Test/field_test_template.csv --out 3_Field_Test/results
+
+# 5. 运行测试
 pytest -v
 ```
 
-仿真输出：`rsrp_curves.png`（曲线图）、`coverage_summary.csv`（覆盖汇总）、`link_budget.json`（参数与结果）。
+链路预算输出：`rsrp_curves.png`（曲线图）、`coverage_summary.csv`（覆盖汇总）、`link_budget.json`（参数与结果）。RIS 阵列输出：`ris_pattern.png`（方向图）、`ris_summary.json`（量化损失/主瓣宽度/镜像波束）。校准输出：`calibration_curve.png`、`calibration_report.json`。
 
 ## 目录结构
 
@@ -94,11 +100,24 @@ mine-tunnel-ris-cover/
 ├── 1_Link_Budget/
 │   ├── link_budget.py             # 链路预算仿真（两段式巷道传播模型）
 │   └── results/                   # 仿真结果（图/CSV/JSON）
+├── 2_RIS_Array/
+│   ├── ris_array_sim.py           # RIS 阵列 1-bit 量化波束仿真
+│   └── results/                   # 方向图/量化损失/镜像波束结果
+├── 3_Field_Test/
+│   ├── field_test_template.csv    # 井下实测数据采集模板
+│   ├── calibrate_tunnel_model.py  # 传播模型校准（拟合 n）
+│   └── results/                   # 校准曲线与报告
 ├── tests/
-│   └── test_link_budget.py        # pytest 单元测试（11 项）
+│   ├── test_link_budget.py        # pytest 单元测试（11 项）
+│   ├── test_ris_array.py          # RIS 阵列测试（6 项）
+│   └── test_calibrate.py          # 校准脚本测试（4 项）
 ├── docs/
 │   ├── link_budget_report.md      # 链路预算方法与结论
-│   └── system_design.md           # 系统设计（模块/环境/防爆/技术继承）
+│   ├── system_design.md           # 系统设计（模块/环境/防爆/技术继承）
+│   ├── ris_array_design.md        # RIS 阵列详细设计与 1-bit 量化优化
+│   ├── coupler_spec.md            # 耦合器分级可调工程样机规格书
+│   ├── field_test_plan.md         # 井下实测与模型校准方案
+│   └── env_test_ma_cert.md        # 环境试验与 MA 认证预研
 └── .github/workflows/ci.yml       # CI（多 Python 版本测试 + 仿真复现）
 ```
 
@@ -106,9 +125,19 @@ mine-tunnel-ris-cover/
 
 本项目的末端无源 RIS 方案继承自 [PLFM-RIS-Enhanced](https://github.com/realsunmiao/PLFM-RIS-Enhanced)（低成本可重构超表面雷达）：RIS 阵列设计方法（PIN+变容、相位控制）、控制逻辑（FPGA→MCU 准静态配置）、以及“仿真-数据集-测试-文档”的工程化方法。频段由 10.5GHz（雷达）调整为 1.8/2.6GHz（矿用 4G/5G 通信），功能由“雷达收发”改造为“无源反射”。
 
-## 规划中
+## 设计交付与规划
 
-- [ ] 末端无源 RIS 阵列详细设计与 1-bit 量化优化
-- [ ] 耦合器分级可调工程样机
-- [ ] 井下实测数据与模型校准（巷道传播参数）
-- [ ] 环境试验（高温高湿粉尘）与 MA 认证预研
+已完成设计交付（工程方案级，含可复现仿真）：
+
+- [x] **末端无源 RIS 阵列详细设计与 1-bit 量化优化** — 8×8 阵列、量化损失 3dB、主瓣 15°，详见 [ris_array_design.md](docs/ris_array_design.md)（仿真：`2_RIS_Array/ris_array_sim.py`）
+- [x] **耦合器分级可调工程样机** — 5 档耦合度、插损<0.1dB、BOM 约 1000 元，详见 [coupler_spec.md](docs/coupler_spec.md)
+- [x] **井下实测数据与模型校准** — 实测方案、采集模板与 n 拟合工具，详见 [field_test_plan.md](docs/field_test_plan.md)（工具：`3_Field_Test/`）
+- [x] **环境试验与 MA 认证预研** — 试验项目表、MA 申办路径（6–12 个月）、防爆设计要点，详见 [env_test_ma_cert.md](docs/env_test_ma_cert.md)
+
+规划中（设计→工程落地）：
+
+- [ ] 单元级电磁全波仿真（HFSS/CST）与 RIS 样片加工、暗室方向图实测
+- [ ] 耦合器样机加工与实验室 S 参数测试
+- [ ] 井下试点（陕西煤企体系）与模型校准回填
+- [ ] 环境摸底试验与 MA 认证送检
+- [ ] 6G 频段扩展预研（RIS 为 IMT-2030 6G 关键技术）
